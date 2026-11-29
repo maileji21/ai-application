@@ -1,0 +1,9 @@
+﻿jd_id,pred,truth,档位命中,问题
+jd_01,60,63,True,hit#1 evidence 不在简历原文中; hit#3 evidence 不在简历原文中; hit#6 evidence 不在简历原文中
+jd_02,50,65,False,hit#9 evidence 不在简历原文中; hit#10 evidence 不在简历原文中
+jd_03,75,63,False,hit#2 evidence 不在简历原文中; hit#3 evidence 不在简历原文中; hit#4 evidence 不在简历原文中; hit#5 evidence 不在简历原文中; hit#7 evidence 不在简历原文中
+jd_04,70,75,True,hit#1 evidence 不在简历原文中; hit#4 evidence 不在简历原文中; hit#5 evidence 不在简历原文中
+jd_05,80,63,False,hit#2 evidence 不在简历原文中; hit#4 evidence 不在简历原文中; hit#5 evidence 不在简历原文中; hit#6 evidence 不在简历原文中
+jd_06,90,80,False,hit#2 evidence 不在简历原文中; hit#3 evidence 不在简历原文中; hit#4 evidence 不在简历原文中; hit#5 evidence 不在简历原文中; hit#6 evidence 不在简历原文中; hit#7 evidence 不在简历原文中; hit#8 evidence 不在简历原文中; hit#9 evidence 不在简历原文中; hit#10 evidence 不在简历原文中
+jd_07,50,61,True,hit#4 evidence 不在简历原文中; hit#5 evidence 不在简历原文中
+jd_08,40,39,False,hit#5 evidence 不在简历原文中

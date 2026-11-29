@@ -1,0 +1,8 @@
+岗位职责：
+1、大专及以上，计算机 / 软件工程 / 电子信息等相关专业，1–5 年 Java 开发经验。
+Java 基础扎实：集合、多线程并发、JVM 原理与调优；熟练 Spring Boot / Spring Cloud / MyBatis。
+2、熟悉 MySQL、Redis、消息队列（Kafka/RocketMQ）、ES，具备 SQL 优化与分布式系统设计能力。
+至少一门前端框架实战经验（Vue3 / React），能独立完成全栈联调交付。
+3、有 LLM 应用、RAG、Agent 实际项目经验，熟悉 Spring AI / LangChain4j / Dify / 向量数据库（Milvus、Qdrant、pgvector 等）之一。
+4、有 Docker / K8s、CI/CD 及云端部署经验；具备 AI Coding 工具使用经验。
+加分项：多模态模型接入、模型微调与推理优化、行业（电力 / 政务 ）业务理解。

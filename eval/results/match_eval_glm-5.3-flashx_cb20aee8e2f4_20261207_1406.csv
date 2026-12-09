@@ -1,0 +1,21 @@
+﻿jd_id,pred,truth,档位命中,问题,cached
+jd_01,50,63,True,无,False
+jd_02,45,65,False,无,False
+jd_03,52,63,True,无,False
+jd_04,58,75,False,无,False
+jd_05,58,63,True,无,False
+jd_06,90,80,False,hit#9 evidence 不在简历原文中,False
+jd_07,45,61,True,gap#2 evidence 不在JD原文中; hit#4 evidence 不在简历原文中,False
+jd_08,30,39,True,无,False
+jd_09,32,34,True,hit#3 evidence 不在简历原文中,False
+jd_10,78,80,True,无,False
+jd_11,30,35,True,无,False
+jd_12,66,60,False,无,False
+jd_13,45,64,True,无,False
+jd_14,85,63,False,无,False
+jd_15,30,35,True,无,False
+jd_16,45,37,False,无,False
+jd_17,75,65,True,无,False
+jd_18,58,65,False,hit#3 evidence 不在简历原文中; gap#4 evidence 不在JD原文中,False
+jd_19,55,70,False,无,False
+jd_20,73,70,True,hit#1 evidence 不在简历原文中; hit#3 evidence 不在简历原文中; hit#4 evidence 不在简历原文中,False

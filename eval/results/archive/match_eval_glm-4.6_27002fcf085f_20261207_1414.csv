@@ -1,0 +1,21 @@
+﻿jd_id,pred,truth,档位命中,问题,cached
+jd_01,45,63,True,无,False
+jd_02,-1,65,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_03,45,63,True,无,False
+jd_04,-1,75,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_05,55,63,True,无,False
+jd_06,-1,80,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_07,50,61,True,gap#2 evidence 不在JD原文中; hit#4 evidence 不在简历原文中,False
+jd_08,-1,39,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_09,-1,34,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_10,-1,80,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_11,-1,35,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_12,-1,60,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_13,45,64,True,无,False
+jd_14,-1,63,False,"调用失败: 调用太频繁被限流，等一会儿再试，或把批量间隔拉长（原始信息：Error code: 429, with error text {""error"":{""code"":""1302"",""message"":""您的账户已达到速率限制，请您控制请求频率""}}）",False
+jd_15,39,35,True,无,False
+jd_16,48,37,False,gap#6 evidence 不在JD原文中,False
+jd_17,65,65,True,hit#1 evidence 不在简历原文中; hit#7 evidence 不在简历原文中,False
+jd_18,60,65,False,无,False
+jd_19,58,70,False,hit#2 evidence 不在简历原文中; hit#4 evidence 不在简历原文中,False
+jd_20,55,70,False,无,False

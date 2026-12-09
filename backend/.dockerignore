@@ -1,0 +1,19 @@
+# 构建镜像时不需要的东西，全排除掉，镜像能小不少
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+tests/
+.env
+run.bat
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# data 目录里只有岗位画像要进镜像；会话库和向量索引属于本机数据，绝不能打进去
+data/*
+!data/positions.json
+*.db
+*.db-wal
+*.db-shm

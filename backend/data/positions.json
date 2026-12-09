@@ -1,0 +1,506 @@
+[
+  {
+    "id": "ai_app",
+    "title": "AI 应用开发工程师",
+    "industry": "互联网 / AI",
+    "direction": "AI 应用",
+    "level": "校招 / 初级",
+    "summary": "把大模型能力接进业务系统，做 RAG、Agent、Prompt 落地",
+    "skills": ["Python", "LLM API 调用", "Prompt 工程", "RAG 检索增强", "向量数据库", "FastAPI / Flask", "Agent 工作流"],
+    "source_jds": ["jd_01", "jd_03", "jd_06", "jd_10", "jd_14", "jd_17", "jd_19", "jd_20"]
+  },
+  {
+    "id": "ai_backend",
+    "title": "AI 应用后端开发工程师",
+    "industry": "互联网 / AI",
+    "direction": "AI 应用",
+    "level": "校招 / 初级",
+    "summary": "给 AI 应用写后端接口，扛住并发和数据一致性",
+    "skills": ["Python", "FastAPI / Django", "异步编程 asyncio", "PostgreSQL / MySQL", "SQLAlchemy / ORM", "Redis 缓存"],
+    "source_jds": ["jd_04"]
+  },
+  {
+    "id": "agent",
+    "title": "Agent / 智能体开发工程师",
+    "industry": "互联网 / AI",
+    "direction": "AI 应用",
+    "level": "校招 / 初级",
+    "summary": "做能调用工具、多步推理的智能体，而不是单轮问答",
+    "skills": ["Python", "LangChain / LangGraph", "Function Calling 工具调用", "多轮对话状态管理", "RAG", "Prompt 工程"],
+    "source_jds": ["jd_02", "jd_05", "jd_09"]
+  },
+  {
+    "id": "prompt",
+    "title": "AI 提示词工程师",
+    "industry": "互联网 / AI",
+    "direction": "AI 应用",
+    "level": "校招 / 初级",
+    "summary": "设计和优化提示词，让模型稳定输出想要的结果",
+    "skills": ["Prompt 设计与迭代", "结构化输出 JSON Schema", "Few-shot 与思维链", "评测集与效果对比", "LLM API 调用", "业务场景拆解"],
+    "source_jds": []
+  },
+  {
+    "id": "backend",
+    "title": "后端开发工程师",
+    "industry": "互联网",
+    "direction": "后端 / 全栈",
+    "level": "校招 / 初级",
+    "summary": "写业务接口、设计表结构、保证服务稳定",
+    "skills": ["Python / Java / Go", "MySQL / PostgreSQL", "Redis", "Linux / Docker", "RESTful API", "Nginx"],
+    "source_jds": ["jd_07", "jd_16"]
+  },
+  {
+    "id": "fullstack",
+    "title": "全栈开发工程师",
+    "industry": "互联网",
+    "direction": "后端 / 全栈",
+    "level": "校招 / 初级",
+    "summary": "前后端都能写，小团队里一个人顶两个用",
+    "skills": ["Java 或 Python", "MySQL / Redis", "消息队列 Kafka / RocketMQ", "前端基础 HTML/CSS/JS", "Docker / K8s", "RESTful API"],
+    "source_jds": ["jd_08", "jd_18"]
+  },
+  {
+    "id": "frontend",
+    "title": "前端开发工程师",
+    "industry": "互联网",
+    "direction": "前端",
+    "level": "校招 / 初级",
+    "summary": "写页面和交互，把设计稿变成能用的界面",
+    "skills": ["JavaScript / TypeScript", "Vue 或 React", "HTML / CSS", "浏览器渲染与性能优化", "HTTP 协议", "前端工程化 Webpack / Vite"],
+    "source_jds": []
+  },
+  {
+    "id": "mobile",
+    "title": "移动端开发工程师",
+    "industry": "互联网",
+    "direction": "客户端",
+    "level": "校招 / 初级",
+    "summary": "做手机 App，管好内存、流畅度和多机型适配",
+    "skills": ["Java / Kotlin 或 Swift", "Android 或 iOS 原生开发", "Flutter / React Native", "内存与性能优化", "移动端网络与存储", "多机型适配"],
+    "source_jds": []
+  },
+  {
+    "id": "algorithm",
+    "title": "大模型算法工程师",
+    "industry": "互联网 / AI",
+    "direction": "算法",
+    "level": "硕士及以上居多",
+    "summary": "做模型训练、微调和效果优化，偏研究",
+    "skills": ["Python", "Transformer 原理", "模型微调 LoRA / SFT", "PyTorch", "论文复现", "C++ 基础"],
+    "source_jds": ["jd_09", "jd_18"]
+  },
+  {
+    "id": "cv",
+    "title": "计算机视觉工程师",
+    "industry": "互联网 / AI",
+    "direction": "算法",
+    "level": "硕士及以上居多",
+    "summary": "做图像识别、检测、分割，落地到实际场景",
+    "skills": ["Python", "PyTorch", "CNN / Transformer 视觉模型", "目标检测与分割", "OpenCV 图像处理", "模型部署 TensorRT / ONNX"],
+    "source_jds": []
+  },
+  {
+    "id": "nlp",
+    "title": "NLP 算法工程师",
+    "industry": "互联网 / AI",
+    "direction": "算法",
+    "level": "硕士及以上居多",
+    "summary": "处理文本理解、分类、抽取和生成任务",
+    "skills": ["Python", "Transformer / BERT", "文本分类与实体抽取", "PyTorch", "分词与文本预处理", "模型微调"],
+    "source_jds": []
+  },
+  {
+    "id": "recommend_algo",
+    "title": "推荐算法工程师",
+    "industry": "互联网",
+    "direction": "算法",
+    "level": "硕士及以上居多",
+    "summary": "做千人千面的内容与商品推荐，直接对业务指标负责",
+    "skills": ["Python", "机器学习 LR / GBDT / 深度模型", "特征工程", "召回与排序", "A/B 实验设计", "Spark / Hive 数据处理"],
+    "source_jds": []
+  },
+  {
+    "id": "data_analyst",
+    "title": "数据分析师",
+    "industry": "互联网 / 各行业",
+    "direction": "数据",
+    "level": "校招 / 初级",
+    "summary": "用数据回答业务问题，出结论和报表",
+    "skills": ["SQL", "Excel / PowerPoint", "Python pandas", "统计分析", "业务指标拆解", "数据可视化"],
+    "source_jds": ["jd_13"]
+  },
+  {
+    "id": "data_engineer",
+    "title": "数据开发工程师",
+    "industry": "互联网 / 各行业",
+    "direction": "数据",
+    "level": "校招 / 初级",
+    "summary": "搭数据管道和数仓，让数据能按时按质到位",
+    "skills": ["SQL", "数据仓库建模", "ETL 开发", "分布式计算 Spark", "Python / Java", "Hive / Flink"],
+    "source_jds": ["jd_12", "jd_15"]
+  },
+  {
+    "id": "big_data",
+    "title": "大数据开发工程师",
+    "industry": "互联网",
+    "direction": "数据",
+    "level": "校招 / 初级",
+    "summary": "处理海量数据，做离线与实时计算",
+    "skills": ["Java / Scala / Python", "Hadoop / HDFS", "Spark", "Flink 实时计算", "Hive / HBase", "Kafka"],
+    "source_jds": []
+  },
+  {
+    "id": "test",
+    "title": "测试开发工程师",
+    "industry": "互联网",
+    "direction": "测试",
+    "level": "校招 / 初级",
+    "summary": "写自动化测试，保证质量同时提效率",
+    "skills": ["Python", "pytest 接口测试", "自动化测试框架", "SQL 基础", "Linux", "性能测试"],
+    "source_jds": []
+  },
+  {
+    "id": "ops",
+    "title": "IT 运维工程师",
+    "industry": "互联网 / 各行业",
+    "direction": "运维",
+    "level": "校招 / 初级",
+    "summary": "保证服务器和网络稳定，做部署和监控",
+    "skills": ["Windows / Linux", "网络基础 OSI", "Shell / Python 脚本", "自动化运维", "监控告警", "中间件部署"],
+    "source_jds": ["jd_11"]
+  },
+  {
+    "id": "sre",
+    "title": "SRE / DevOps 工程师",
+    "industry": "互联网",
+    "direction": "运维",
+    "level": "校招 / 初级",
+    "summary": "用工程手段保障可用性，把运维自动化",
+    "skills": ["Linux", "Docker / Kubernetes", "CI/CD 流水线", "Shell / Python 脚本", "Prometheus / Grafana 监控", "故障排查"],
+    "source_jds": []
+  },
+  {
+    "id": "security",
+    "title": "安全工程师",
+    "industry": "互联网",
+    "direction": "安全",
+    "level": "校招 / 初级",
+    "summary": "找漏洞、做防护，保证系统和数据不被攻破",
+    "skills": ["网络与操作系统基础", "Web 常见漏洞 OWASP Top 10", "渗透测试工具", "Python 脚本", "密码学基础", "日志与应急响应"],
+    "source_jds": []
+  },
+  {
+    "id": "game",
+    "title": "游戏客户端开发工程师",
+    "industry": "游戏",
+    "direction": "游戏",
+    "level": "校招 / 初级",
+    "summary": "写游戏逻辑和表现，处理帧率与资源加载",
+    "skills": ["C# / C++", "Unity 或 Unreal", "游戏循环与状态机", "物理与动画系统", "性能优化", "网络同步基础"],
+    "source_jds": []
+  },
+  {
+    "id": "support",
+    "title": "技术支持工程师",
+    "industry": "互联网 / 各行业",
+    "direction": "技术服务",
+    "level": "校招 / 初级",
+    "summary": "解决客户使用中的技术问题，做问题定位和跟进",
+    "skills": ["Linux 基础", "SQL 查询", "日志分析与问题定位", "网络基础", "客户沟通", "Python / Shell 脚本"],
+    "source_jds": []
+  },
+  {
+    "id": "implementation",
+    "title": "实施工程师",
+    "industry": "各行业",
+    "direction": "技术服务",
+    "level": "校招 / 初级",
+    "summary": "把产品部署到客户现场，配置、培训、验收",
+    "skills": ["Linux 部署", "数据库基础 MySQL / Oracle", "网络与环境配置", "客户培训与沟通", "文档编写", "Shell 脚本"],
+    "source_jds": []
+  },
+  {
+    "id": "solution",
+    "title": "售前 / 解决方案工程师",
+    "industry": "各行业",
+    "direction": "技术服务",
+    "level": "校招 / 初级",
+    "summary": "听懂客户需求，把产品包装成能落地的方案",
+    "skills": ["技术方案编写", "产品与行业理解", "客户沟通与演示", "招投标流程", "PPT 与文档表达", "基础技术栈认知"],
+    "source_jds": []
+  },
+  {
+    "id": "product",
+    "title": "产品经理（技术背景）",
+    "industry": "互联网",
+    "direction": "产品",
+    "level": "校招 / 初级",
+    "summary": "定义做什么、为什么做，把需求变成可执行的方案",
+    "skills": ["需求分析与优先级", "原型工具 Axure / Figma", "PRD 文档编写", "数据指标与埋点", "跨团队沟通", "技术可行性判断"],
+    "source_jds": []
+  },
+
+  {
+    "id": "digital_ic",
+    "title": "数字 IC 设计工程师",
+    "industry": "半导体",
+    "direction": "芯片设计",
+    "level": "硕士及以上居多",
+    "summary": "写 RTL 代码，把功能做成能流片的电路",
+    "skills": ["Verilog / SystemVerilog", "数字电路与逻辑设计", "时序分析与 STA", "综合与低功耗设计", "SoC 架构基础", "脚本 Tcl / Python"],
+    "source_jds": []
+  },
+  {
+    "id": "analog_ic",
+    "title": "模拟 IC 设计工程师",
+    "industry": "半导体",
+    "direction": "芯片设计",
+    "level": "硕士及以上居多",
+    "summary": "设计运放、ADC、电源等模拟电路，对器件理解要求高",
+    "skills": ["模拟电路原理", "Cadence Virtuoso", "运放 / ADC / LDO 设计", "SPICE 仿真", "器件物理基础", "版图与寄生意识"],
+    "source_jds": []
+  },
+  {
+    "id": "layout",
+    "title": "版图设计工程师",
+    "industry": "半导体",
+    "direction": "芯片设计",
+    "level": "本科及以上",
+    "summary": "把电路画成可制造的版图，管好匹配和寄生",
+    "skills": ["Cadence Virtuoso", "DRC / LVS 验证", "器件匹配与对称布局", "寄生参数意识", "工艺设计规则", "ESD 与闩锁基础"],
+    "source_jds": []
+  },
+  {
+    "id": "dv",
+    "title": "芯片验证工程师",
+    "industry": "半导体",
+    "direction": "芯片设计",
+    "level": "本科及以上",
+    "summary": "证明芯片设计没 bug，写测试平台跑覆盖率",
+    "skills": ["SystemVerilog", "UVM 验证方法学", "测试用例设计", "覆盖率分析", "脚本 Python / Perl", "波形调试"],
+    "source_jds": []
+  },
+  {
+    "id": "process",
+    "title": "半导体工艺工程师",
+    "industry": "半导体",
+    "direction": "工艺 / 制造",
+    "level": "本科及以上",
+    "summary": "管光刻刻蚀薄膜这些工序，提良率、稳参数",
+    "skills": ["半导体物理与器件", "光刻 / 刻蚀 / 薄膜工艺", "良率分析与失效定位", "SPC 统计过程控制", "洁净室与安全规范", "DOE 实验设计"],
+    "source_jds": []
+  },
+  {
+    "id": "package_test",
+    "title": "封装测试工程师",
+    "industry": "半导体",
+    "direction": "工艺 / 制造",
+    "level": "本科及以上",
+    "summary": "做芯片封装和测试，保证出货可靠性",
+    "skills": ["封装工艺与材料", "测试程序与 ATE 设备", "失效分析", "可靠性测试标准", "数据分析与良率", "设备与治具管理"],
+    "source_jds": []
+  },
+  {
+    "id": "embedded",
+    "title": "嵌入式开发工程师",
+    "industry": "电子 / 硬件",
+    "direction": "嵌入式",
+    "level": "本科及以上",
+    "summary": "在单片机和板子上写程序，跟硬件打交道",
+    "skills": ["C 语言", "单片机 STM32 / 51", "RTOS 实时系统", "硬件原理图阅读", "串口 / I2C / SPI 通信", "调试工具 示波器 / 逻辑分析仪"],
+    "source_jds": []
+  },
+  {
+    "id": "hardware",
+    "title": "硬件工程师",
+    "industry": "电子 / 硬件",
+    "direction": "硬件",
+    "level": "本科及以上",
+    "summary": "做电路设计和 PCB，把板子调通",
+    "skills": ["模拟与数字电路", "原理图与 PCB Layout", "Altium / Cadence", "示波器与万用表调试", "EMC 基础", "元器件选型与 BOM"],
+    "source_jds": []
+  },
+  {
+    "id": "fpga",
+    "title": "FPGA 开发工程师",
+    "industry": "电子 / 硬件",
+    "direction": "硬件",
+    "level": "本科及以上",
+    "summary": "用 FPGA 做高速信号处理和原型验证",
+    "skills": ["Verilog / VHDL", "FPGA 开发流程", "时序约束与优化", "高速接口 DDR / SerDes", "Matlab / Simulink 建模", "板级调试"],
+    "source_jds": []
+  },
+  {
+    "id": "rf",
+    "title": "射频工程师",
+    "industry": "电子 / 硬件",
+    "direction": "硬件",
+    "level": "硕士及以上居多",
+    "summary": "做射频电路和天线，管信号质量和干扰",
+    "skills": ["射频与微波电路", "ADS / HFSS 仿真", "天线设计与调试", "频谱仪与网络分析仪", "阻抗匹配", "EMC / EMI 整改"],
+    "source_jds": []
+  },
+  {
+    "id": "fae",
+    "title": "FAE 现场应用工程师",
+    "industry": "半导体",
+    "direction": "技术服务",
+    "level": "本科及以上",
+    "summary": "帮客户把芯片用起来，解决选型和调试问题",
+    "skills": ["芯片产品技术理解", "原理图与数据手册阅读", "客户沟通与需求转化", "问题定位与调试", "方案文档编写", "出差与现场支持"],
+    "source_jds": []
+  },
+
+  {
+    "id": "plc",
+    "title": "工业自动化工程师",
+    "industry": "制造业",
+    "direction": "自动化",
+    "level": "本科及以上",
+    "summary": "用 PLC 和伺服把产线自动化，现场调试为主",
+    "skills": ["PLC 编程 西门子 / 三菱", "电气原理图识图", "HMI 组态", "伺服与变频器调试", "现场调试与排故", "传感器与气动基础"],
+    "source_jds": []
+  },
+  {
+    "id": "electrical",
+    "title": "电气工程师",
+    "industry": "制造业",
+    "direction": "电气",
+    "level": "本科及以上",
+    "summary": "做配电和控制柜设计，管电气安全",
+    "skills": ["电气原理与配电设计", "EPLAN / AutoCAD Electrical", "控制柜布局与选型", "电气安全国家标准", "PLC 与变频器基础", "现场施工配合"],
+    "source_jds": []
+  },
+  {
+    "id": "mechanical",
+    "title": "机械设计工程师",
+    "industry": "制造业",
+    "direction": "机械",
+    "level": "本科及以上",
+    "summary": "设计零件和结构，出图出 BOM",
+    "skills": ["SolidWorks / AutoCAD", "机械原理与传动", "公差配合与形位公差", "材料与热处理选型", "BOM 与图纸管理", "结构强度校核"],
+    "source_jds": []
+  },
+  {
+    "id": "process_mfg",
+    "title": "生产工艺工程师",
+    "industry": "制造业",
+    "direction": "工艺",
+    "level": "本科及以上",
+    "summary": "定工艺、写 SOP、提良率，把产线跑顺",
+    "skills": ["工艺流程设计与优化", "SOP 与作业指导书编写", "良率提升与异常分析", "工时测算与产线平衡", "现场改善 5S / 精益", "CAD 识图"],
+    "source_jds": []
+  },
+  {
+    "id": "quality",
+    "title": "质量工程师",
+    "industry": "制造业",
+    "direction": "质量",
+    "level": "本科及以上",
+    "summary": "管来料和过程质量，处理客诉和供应商问题",
+    "skills": ["质量体系 IATF16949 / ISO9001", "8D 报告与根因分析", "SPC / MSA 统计工具", "来料与过程检验", "供应商质量管理", "客诉处理"],
+    "source_jds": []
+  },
+  {
+    "id": "equipment",
+    "title": "设备工程师",
+    "industry": "制造业",
+    "direction": "设备",
+    "level": "本科及以上",
+    "summary": "保设备正常运转，做维护、改造和备件管理",
+    "skills": ["设备维护与保养计划", "机械 / 电气故障诊断", "TPM 全员生产维护", "备件与台账管理", "自动化改造", "安全操作规程"],
+    "source_jds": []
+  },
+
+  {
+    "id": "mil_electronics",
+    "title": "军工电子工程师",
+    "industry": "军工 / 科研院所",
+    "direction": "电子",
+    "level": "本科及以上",
+    "summary": "做雷达、通信、导航类电子系统，按国军标交付",
+    "skills": ["电路与系统设计", "可靠性与环境适应性设计", "电磁兼容 EMC", "国军标 GJB 规范", "保密要求与流程", "文档与评审"],
+    "source_jds": []
+  },
+  {
+    "id": "system_integration",
+    "title": "系统集成工程师",
+    "industry": "军工 / 信息化",
+    "direction": "系统集成",
+    "level": "本科及以上",
+    "summary": "把设备、软件、网络拼成一套能交付的系统",
+    "skills": ["需求分析与方案设计", "设备选型与预算", "网络与服务器部署", "现场实施与联调", "验收文档编写", "项目进度协调"],
+    "source_jds": []
+  },
+  {
+    "id": "reliability",
+    "title": "可靠性工程师",
+    "industry": "军工 / 硬件",
+    "direction": "质量与可靠性",
+    "level": "本科及以上",
+    "summary": "算寿命、做试验，证明产品在恶劣环境也扛得住",
+    "skills": ["可靠性预计与建模", "环境试验 高低温 / 振动", "失效分析", "GJB / IEC 标准", "元器件降额设计", "试验报告编写"],
+    "source_jds": []
+  },
+  {
+    "id": "it_security",
+    "title": "涉密信息化运维",
+    "industry": "军工 / 国企",
+    "direction": "运维",
+    "level": "本科及以上",
+    "summary": "管涉密网络和终端，合规比技术更关键",
+    "skills": ["涉密网络与终端管理", "等级保护合规", "安全加固与补丁", "终端与打印管控", "保密制度执行", "审计与日志"],
+    "source_jds": []
+  },
+
+  {
+    "id": "short_video",
+    "title": "短视频运营",
+    "industry": "内容 / 运营",
+    "direction": "运营",
+    "level": "校招 / 初级",
+    "summary": "做账号内容和投放，对播放和涨粉负责",
+    "skills": ["脚本策划与分镜", "剪映 / Premiere 剪辑", "账号定位与人设", "平台算法与流量机制", "数据复盘与选题迭代", "热点追踪"],
+    "source_jds": []
+  },
+  {
+    "id": "content_ops",
+    "title": "内容运营",
+    "industry": "内容 / 运营",
+    "direction": "运营",
+    "level": "校招 / 初级",
+    "summary": "策划选题、写内容、做排期，把内容做成体系",
+    "skills": ["选题策划", "文案撰写", "用户画像与内容分层", "内容排期与栏目规划", "数据复盘", "跨部门协作"],
+    "source_jds": []
+  },
+  {
+    "id": "user_growth",
+    "title": "用户增长",
+    "industry": "互联网 / 运营",
+    "direction": "运营",
+    "level": "校招 / 初级",
+    "summary": "拉新促活，用数据和活动把用户量做上去",
+    "skills": ["拉新活动策划", "渠道投放与预算", "转化漏斗分析", "A/B 测试", "数据看板 SQL", "用户分层与召回"],
+    "source_jds": []
+  },
+  {
+    "id": "ecommerce_ops",
+    "title": "电商运营",
+    "industry": "互联网 / 电商",
+    "direction": "运营",
+    "level": "校招 / 初级",
+    "summary": "管店铺和商品，对 GMV 和投产比负责",
+    "skills": ["店铺日常运营", "商品上架与详情优化", "平台活动报名", "直通车 / 万相台投放", "GMV 与 ROI 分析", "竞品与价格监控"],
+    "source_jds": []
+  },
+  {
+    "id": "new_media",
+    "title": "新媒体编辑",
+    "industry": "内容 / 运营",
+    "direction": "运营",
+    "level": "校招 / 初级",
+    "summary": "写公众号和小红书内容，做排版和发布",
+    "skills": ["文案写作", "公众号 / 小红书排版", "选题敏感度", "平台规则与限流意识", "图片处理 PS / 创客贴", "数据复盘"],
+    "source_jds": []
+  }
+]

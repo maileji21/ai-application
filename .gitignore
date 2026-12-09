@@ -1,0 +1,28 @@
+# 本地环境
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# 评测缓存：可重跑生成，不进版本库
+eval/results/cache/
+
+# 本地数据库（面试会话）
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+
+# 向量库（可重建：POST /api/recommend/index?force=true）
+backend/data/chroma/
+
+# IDE（PyCharm 自己会重建，别人拉下来也没用）
+.idea/
+
+# 系统
+Thumbs.db
+.DS_Store

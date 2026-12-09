@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: .
+      # 国内直连 Docker Hub 常常解析失败，
+      # 可以在 backend/.env 里把 PYTHON_IMAGE 覆盖成加速源（见 README「用 Docker 跑」）
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.12-slim}
+    image: ai-job-assistant:latest
+    ports:
+      - "8000:8000"
+    environment:
+      # 从同目录的 .env 或当前 shell 读取；都没配也不会崩，只是模型调用会报缺 key
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    volumes:
+      # 用命名卷而不是 ./data 绑定挂载：
+      # Windows 上 Docker Desktop 对非 C 盘（尤其是带中文的路径）共享经常失败，
+      # 失败时它会静默挂一个空目录，表现为「历史记录全没了」。
+      # 命名卷由 Docker 自己管理，不会有这个问题；首次挂载会把镜像里的
+      # positions.json 复制进去。
+      - appdata:/app/data
+    restart: unless-stopped
+    healthcheck:
+      # /health 是项目自带的探针，返回 {"status":"ok"}
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health').read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  appdata:

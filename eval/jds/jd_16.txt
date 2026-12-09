@@ -1,0 +1,8 @@
+岗位：后端开发工程师
+
+计算机科学或相关专业优先。
+精通Python，熟悉Java、Go等语言，具备至少3年以上的后端开发经验。
+熟练掌握常见的后端框架（如Flask、Django等）和数据库（如MySQL、PostgreSQL等）。
+熟练掌握RESTful API设计与开发，熟悉HTTP协议及JSON/XML数据格式。
+熟练掌握容器技术，包括Docker的容器化、Kubernetes的集群管理和CI/CD流程。
+对AI模型技术有深入的理解，熟悉常用的AI框架（如TensorFlow、PyTorch等）和算法。

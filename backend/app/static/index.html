@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 求职助手 · 简历匹配</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --border: #e5e8ec;
+    --line: #eef0f3;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --faint: #9aa1a9;
+    --brand: #2f6feb;
+    --brand-weak: #f2f6ff;
+    --good: #137a4b;
+    --warn: #a26200;
+    --bad: #b3261e;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .logo {
+    flex: none; width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #3b7bf5, #2459c9);
+    color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .5px;
+    display: grid; place-items: center;
+  }
+  .brand h1 { font-size: 16px; margin: 0; letter-spacing: -.2px; }
+  .brand p { margin: 0; font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+  .ghost {
+    appearance: none; border: 1px solid var(--border); background: #fff; color: #4b5563;
+    font-size: 13px; font-family: inherit; padding: 7px 13px; border-radius: 9px;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .ghost:hover { background: #f7f8fa; border-color: #d5dae0; color: var(--text); }
+  .ghost .dot { width: 6px; height: 6px; border-radius: 50%; background: #c4c9d0; }
+  .ghost.on .dot { background: var(--good); }
+
+  /* ---------- 主区 ---------- */
+  .main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 20px 18px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- 左：输入 ---------- */
+  .form { flex: 1; padding: 16px; display: flex; flex-direction: column; min-height: 0; gap: 10px; }
+  .label-row { display: flex; align-items: center; justify-content: space-between; }
+  .label { font-size: 12px; font-weight: 600; color: #57606a; letter-spacing: .2px; }
+  .link-btn {
+    appearance: none; border: 0; background: none; color: var(--brand);
+    font-size: 12px; font-family: inherit; cursor: pointer; padding: 2px 0;
+  }
+  .link-btn:hover { text-decoration: underline; }
+
+  .drop {
+    flex: none;
+    display: flex; align-items: center; gap: 10px;
+    border: 1.5px dashed #cfd4da; border-radius: 11px;
+    padding: 11px 13px; cursor: pointer; background: #fbfcfd;
+    transition: border-color .15s, background .15s;
+    min-height: 58px;
+  }
+  .drop:hover, .drop.dragover { border-color: var(--brand); background: var(--brand-weak); }
+  .drop.has-file { border-style: solid; border-color: #9ad0b3; background: #f3faf6; }
+  .drop-icon { flex: none; width: 22px; height: 22px; color: #b0b6bd; }
+  .drop-icon svg { width: 22px; height: 22px; display: block; }
+  .drop.has-file .drop-icon { color: #4a9d73; }
+  .drop-text { min-width: 0; }
+  .drop-text strong { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drop-text span { display: block; font-size: 11.5px; color: var(--faint); }
+  input[type=file] { display: none; }
+
+  textarea {
+    flex: 1; min-height: 120px; width: 100%; resize: none;
+    padding: 11px 13px; font-family: inherit; font-size: 13.5px; line-height: 1.7;
+    border: 1px solid var(--border); border-radius: 11px; color: var(--text); background: #fff;
+  }
+  textarea::placeholder { color: #b0b6bd; }
+  textarea:focus { outline: 2px solid #cfe0ff; border-color: var(--brand); }
+
+  .actions { flex: none; display: flex; gap: 8px; }
+  button.primary {
+    flex: 1; appearance: none; border: 0; border-radius: 11px;
+    background: var(--brand); color: #fff; font-family: inherit; font-size: 14px; font-weight: 600;
+    padding: 11px 16px; cursor: pointer; transition: background .15s, opacity .15s;
+  }
+  button.primary:hover:not(:disabled) { background: #2459c9; }
+  button.primary:disabled { opacity: .6; cursor: not-allowed; }
+  button.secondary {
+    flex: none; appearance: none; border: 1px solid var(--border); background: #fff; color: #4b5563;
+    font-family: inherit; font-size: 13.5px; padding: 11px 14px; border-radius: 11px; cursor: pointer;
+    white-space: nowrap; transition: background .15s, border-color .15s;
+  }
+  button.secondary:hover:not(:disabled) { background: #f7f8fa; border-color: #d5dae0; }
+  button.secondary:disabled { opacity: .55; cursor: not-allowed; }
+
+  .status { flex: none; min-height: 16px; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+  .spinner {
+    width: 12px; height: 12px; border: 2px solid #dfe3e8; flex: none;
+    border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- 右：结果 ---------- */
+  .panel-head {
+    flex: none; display: flex; align-items: center; gap: 6px;
+    padding: 10px 12px; border-bottom: 1px solid var(--line);
+  }
+  .tabs { display: flex; gap: 4px; background: #f4f6f8; padding: 3px; border-radius: 9px; }
+  .tab {
+    appearance: none; border: 0; background: none; font-family: inherit;
+    font-size: 13px; color: var(--muted); padding: 5px 14px; border-radius: 7px; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .tab.active { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+  .view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .view.hidden { display: none; }
+
+  .empty-state {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; padding: 24px; text-align: center; color: var(--faint);
+  }
+  .empty-state .big { width: 42px; height: 42px; color: #ccd2d9; margin-bottom: 6px; }
+  .empty-state .big svg { width: 42px; height: 42px; display: block; }
+  .empty-state p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .empty-state ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .empty-state li { font-size: 12.5px; color: var(--faint); }
+  .empty-state li b { color: #57606a; font-weight: 600; }
+
+  .result { display: none; flex-direction: column; min-height: 0; flex: 1; padding: 16px 18px 12px; gap: 12px; }
+  .result.show { display: flex; }
+
+  .score-row { flex: none; display: flex; align-items: center; gap: 18px; }
+  .score-num { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -1.5px; color: var(--text); }
+  .score-num small { font-size: 13px; font-weight: 500; color: var(--faint); margin-left: 3px; letter-spacing: 0; }
+  .score-side { min-width: 0; }
+  .badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .badge.good { background: #e8f5ee; color: var(--good); }
+  .badge.warn { background: #fdf3e3; color: var(--warn); }
+  .badge.bad  { background: #fdeceb; color: var(--bad); }
+  .summary { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  .notice {
+    display: none; flex: none; padding: 8px 12px; border-radius: 9px;
+    background: #fdf3e3; border: 1px solid #f0dcbb; color: #7a4b00; font-size: 12.5px;
+  }
+  .notice.show { display: block; }
+
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .col {
+    border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px;
+    display: flex; flex-direction: column; min-height: 0; background: #fcfcfd;
+  }
+  .col h3 { flex: none; font-size: 12px; margin: 0 0 8px; font-weight: 700; letter-spacing: .3px; }
+  .col.hit h3 { color: var(--good); }
+  .col.gap h3 { color: var(--bad); }
+  .col ul { margin: 0; padding-left: 16px; overflow: auto; min-height: 0; }
+  .col li { font-size: 13px; margin-bottom: 7px; color: #30363d; line-height: 1.55; }
+  .col li::marker { color: #b7bdc4; }
+  .col li.unverified { color: #8b949e; }
+  .chip {
+    display: inline-block; margin-left: 5px; padding: 0 5px;
+    font-size: 10.5px; line-height: 16px; border-radius: 5px;
+    background: #eef0f3; color: #6b7280; vertical-align: 1px;
+  }
+  .empty { list-style: none; margin-left: -16px; font-size: 12.5px; color: var(--faint); }
+  .meta { flex: none; font-size: 11.5px; color: var(--faint); }
+
+  /* ---------- 岗位推荐 ---------- */
+  .reco-scroll { flex: 1; min-height: 0; overflow: auto; padding: 14px 18px 16px; display: grid; gap: 10px; align-content: start; }
+  .reco-hint { font-size: 12.5px; color: var(--faint); margin: 0; }
+  .reco-item { border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; background: #fcfcfd; }
+  .reco-top { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+  .reco-score { flex: none; font-size: 17px; font-weight: 700; color: var(--good); letter-spacing: -.5px; }
+  .reco-score.mid { color: var(--warn); }
+  .reco-score.low { color: var(--muted); }
+  .reco-title { font-size: 13.5px; font-weight: 600; }
+  .reco-dir { flex: none; font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0 8px; }
+  .reco-reason { font-size: 12.5px; color: #30363d; margin-top: 6px; }
+  .reco-gap { font-size: 12px; color: var(--warn); margin-top: 4px; }
+  .reco-meta { font-size: 11px; color: var(--faint); margin-top: 4px; }
+  .reco-skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .reco-chip { font-size: 11px; color: #3d4a57; background: #eef2f6; border-radius: 5px; padding: 1px 7px; }
+
+  /* ---------- 提示条 ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+    max-width: 520px; padding: 10px 16px; border-radius: 10px; font-size: 13px;
+    background: #fdeceb; border: 1px solid #f3c9c5; color: var(--bad);
+    box-shadow: 0 8px 24px rgba(16,24,40,.1);
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 模型设置弹层 ---------- */
+  .modal { position: fixed; inset: 0; display: none; z-index: 80; }
+  .modal.show { display: block; }
+  .modal-back { position: absolute; inset: 0; background: rgba(16,24,40,.32); }
+  .modal-card {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: min(560px, calc(100vw - 40px)); max-height: min(86vh, 720px); overflow: auto;
+    background: transparent; border-radius: 16px;
+  }
+  .modal-card .llm-card { margin: 0; box-shadow: 0 20px 50px rgba(16,24,40,.18); }
+  /* 给右上角关闭按钮让位，不然会压住「不填也能用…」那行说明 */
+  .modal-card .llm-head { padding-right: 26px; }
+  .modal-close {
+    position: absolute; top: 13px; right: 13px; z-index: 2;
+    appearance: none; border: 0; background: #f4f6f8; color: #6b7280;
+    width: 26px; height: 26px; border-radius: 7px; cursor: pointer; font-size: 13px; line-height: 1;
+  }
+  .modal-close:hover { background: #e9ecf0; color: var(--text); }
+
+  /* ---------- 窄屏退回可滚动 ---------- */
+  @media (max-width: 900px) {
+    body { overflow: auto; height: auto; }
+    .main { grid-template-columns: 1fr; height: auto; }
+    .panel { min-height: 320px; }
+    .panel.left { min-height: 420px; }
+    .brand p { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>AI 求职助手</h1>
+      <p>简历 × JD 匹配 · 模拟面试 · 岗位推荐</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="ghost" id="llmBtn" type="button"><span class="dot"></span>模型设置</button>
+    <a class="ghost" href="/interview.html"
+       title="放心跳，正在跑的匹配不会断，回来自动接上">模拟面试 →</a>
+  </div>
+</header>
+
+<main class="main">
+  <!-- 左：输入 -->
+  <section class="panel left">
+    <div class="form">
+      <div class="label-row">
+        <span class="label">简历</span>
+        <span class="label" style="font-weight:400;color:#9aa1a9">PDF / DOCX · 10MB 内</span>
+      </div>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".pdf,.docx" />
+        <span class="drop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5" />
+            <path d="M9 13h6M9 17h4" />
+          </svg>
+        </span>
+        <span class="drop-text">
+          <strong id="dropTitle">点击选择或拖拽简历</strong>
+          <span id="dropSub">选好后可点一下更换</span>
+        </span>
+      </label>
+
+      <div class="label-row" style="margin-top:2px">
+        <span class="label">职位描述</span>
+        <button class="link-btn" id="fillExample" type="button">填入示例</button>
+      </div>
+      <textarea id="jd" placeholder="把招聘网站上的 JD 原文整段粘进来，「岗位职责」和「任职要求」都带上效果最好。"></textarea>
+
+      <div class="actions">
+        <button class="primary" id="submit" type="button">开始匹配</button>
+        <button class="secondary" id="recoBtn" type="button">推荐岗位</button>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+  </section>
+
+  <!-- 右：结果 -->
+  <section class="panel right">
+    <div class="panel-head">
+      <div class="tabs">
+        <button class="tab active" id="tabMatch" type="button">匹配结果</button>
+        <button class="tab" id="tabReco" type="button">岗位推荐</button>
+      </div>
+    </div>
+
+    <div class="view" id="matchView">
+      <div class="empty-state" id="matchEmpty">
+        <div class="big">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5" />
+            <path d="M9 13h6M9 17h4" />
+          </svg>
+        </div>
+        <p>左边选一份简历、粘一段 JD，然后点「开始匹配」</p>
+        <ul>
+          <li><b>逐条判定</b> — 每条任职要求判满足或缺失</li>
+          <li><b>依据可查</b> — 摘录简历原句，找不到的标记未核实</li>
+          <li><b>给结论</b> — 分数、档位、值不值得投</li>
+        </ul>
+      </div>
+
+      <div class="result" id="result">
+        <div class="score-row">
+          <div class="score-num"><span id="score">--</span><small>/ 100</small></div>
+          <div class="score-side">
+            <span class="badge" id="badge">--</span>
+            <div class="summary" id="summary"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="notice"></div>
+
+        <div class="cols">
+          <div class="col hit">
+            <h3>已满足 <span id="hitCount"></span></h3>
+            <ul id="hits"></ul>
+          </div>
+          <div class="col gap">
+            <h3>待补齐 <span id="gapCount"></span></h3>
+            <ul id="gaps"></ul>
+          </div>
+        </div>
+
+        <div class="meta" id="meta"></div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="recoView">
+      <div class="empty-state" id="recoEmpty">
+        <div class="big">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <p>选好简历后点「推荐岗位」，不用填 JD</p>
+        <ul>
+          <li>从 50 个岗位类型里按能力语义召回</li>
+          <li>再由模型排序、说明为什么适合你</li>
+          <li>顺带列出还需要补的能力</li>
+        </ul>
+      </div>
+      <div class="reco-scroll" id="recoList" style="display:none"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="error"></div>
+
+<!-- 模型设置：由 llm-client.js 渲染，两个页面共用同一份配置 -->
+<div class="modal" id="llmModal">
+  <div class="modal-back" data-close="1"></div>
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close="1">✕</button>
+    <div id="llmPanel"></div>
+  </div>
+</div>
+
+<script src="/llm-client.js"></script>
+<script src="/sse.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const fileInput = $('file');
+const drop = $('drop');
+const MAX_SIZE = 10 * 1024 * 1024;
+
+const EXAMPLE_JD = `岗位：AI 应用开发工程师（2027 届校招）
+
+岗位职责
+1. 参与大模型应用的开发与落地，包括 RAG 知识库、智能体工作流等场景；
+2. 与产品、算法团队协作，完成 Prompt 设计、效果评测与迭代优化；
+3. 负责后端接口开发与数据处理，保障服务稳定性。
+
+任职要求
+1. 本科及以上学历，计算机、软件工程、人工智能等相关专业；
+2. 熟练掌握 Python，熟悉 FastAPI / Flask 等至少一种 Web 框架；
+3. 了解 LLM 应用开发，有 RAG、Agent、Prompt Engineering 实践经验；
+4. 熟悉 MySQL 或 PostgreSQL，了解向量数据库基本原理；
+5. 具备良好的沟通能力和团队协作意识，学习能力强。`;
+
+let stageTimer = null;
+let stageOverride = '';   // 服务端推过来的真实进度，有它就不显示假的那几句
+let toastTimer = null;
+let lastResult = null;    // 最近一次匹配结果，刷新后靠它恢复
+let matchPending = false; // 有匹配正在跑：离开页面再回来要自动接上
+let matchStartedAt = 0;   // 这一轮匹配的开始时刻，用来算秒表
+let lastItems = -1;       // 已经写出几条判定，回来时先显示这个
+let pendingResumeAt = 0;  // >0 表示这次 submit 是「接着上次」跑的
+
+/* ---------- 本地草稿 ---------- */
+// 需求：点「模拟面试」跳到新页面再回来，别把填好的 JD 和结果弄丢；手滑刷新也一样。
+// 用的都是浏览器自带的：文本存 sessionStorage，简历文件存 IndexedDB（那边才放得下 File）。
+const DRAFT_KEY = 'match_draft_v1';
+const FILE_DB = 'match_file_db';
+
+let fileDbPromise = null;
+
+function openFileDb() {
+  // 连接只开一次，后面复用；开太多次浏览器会攒一堆
+  if (!fileDbPromise) {
+    fileDbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(FILE_DB, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('files');
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  return fileDbPromise;
+}
+
+function withStore(mode, run) {
+  return openFileDb().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction('files', mode);
+    const req = run(tx.objectStore('files'));
+    tx.oncomplete = () => resolve(req && req.result);
+    tx.onerror = () => reject(tx.error);
+  }));
+}
+
+function saveDraft() {
+  try {
+    const file = fileInput.files[0];
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+      jd: $('jd').value,
+      tab: $('recoView').classList.contains('hidden') ? 'match' : 'reco',
+      result: lastResult,
+      pending: matchPending,
+      startedAt: matchStartedAt,
+      items: lastItems,
+      // 只存文件的身份信息，文件本身在 IndexedDB 里
+      file: file ? { name: file.name, size: file.size, modified: file.lastModified } : null,
+    }));
+  } catch (err) {
+    // 存不下（隐私模式之类）就算了，功能照常用
+  }
+}
+
+function saveDraftFile(file) {
+  if (!file) return;
+  withStore('readwrite', (store) => store.put(file, 'last')).catch(() => {});
+}
+
+async function restoreDraft() {
+  let draft = null;
+  try {
+    draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+  } catch (err) {
+    draft = null;
+  }
+  if (!draft) return;
+
+  // 先还原文件：名字、大小、修改时间都对得上才用，免得张冠李戴
+  if (draft.file) {
+    try {
+      const file = await withStore('readonly', (store) => store.get('last'));
+      const same = file && file.name === draft.file.name && file.size === draft.file.size
+        && file.lastModified === draft.file.modified;
+      if (same) {
+        const bucket = new DataTransfer();
+        bucket.items.add(file);
+        fileInput.files = bucket.files;
+        renderFile();
+      }
+    } catch (err) {
+      // 浏览器不让还原就当作没有
+    }
+  }
+
+  if (draft.jd) $('jd').value = draft.jd;
+  if (draft.tab === 'reco') showTab('reco');
+  if (draft.result) {
+    lastResult = draft.result;
+    renderMatch(draft.result);
+  }
+
+  // 上次走的时候匹配还没出结果：自动接着等（秒表和进度都从上次的位置继续）。
+  if (draft.pending && fileInput.files[0]) {
+    lastItems = typeof draft.items === 'number' ? draft.items : -1;
+    pendingResumeAt = draft.startedAt || 0;
+    submit();
+  }
+}
+
+/* ---------- 模型设置弹层 ---------- */
+$('llmBtn').addEventListener('click', () => $('llmModal').classList.add('show'));
+$('llmModal').addEventListener('click', (e) => {
+  if (e.target.dataset.close) $('llmModal').classList.remove('show');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') $('llmModal').classList.remove('show');
+});
+
+/* ---------- tab ---------- */
+function showTab(name) {
+  const isMatch = name === 'match';
+  $('tabMatch').classList.toggle('active', isMatch);
+  $('tabReco').classList.toggle('active', !isMatch);
+  $('matchView').classList.toggle('hidden', !isMatch);
+  $('recoView').classList.toggle('hidden', isMatch);
+}
+$('tabMatch').addEventListener('click', () => { showTab('match'); saveDraft(); });
+$('tabReco').addEventListener('click', () => { showTab('reco'); saveDraft(); });
+
+function debounce(fn, wait) {
+  let timer = null;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), wait);
+  };
+}
+
+/* ---------- 简历选择 ---------- */
+drop.addEventListener('click', () => fileInput.click());
+drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+drop.addEventListener('drop', (e) => {
+  e.preventDefault();
+  drop.classList.remove('dragover');
+  if (e.dataTransfer.files.length) {
+    fileInput.files = e.dataTransfer.files;
+    renderFile();
+  }
+});
+fileInput.addEventListener('change', () => {
+  renderFile();
+  saveDraft();
+  saveDraftFile(fileInput.files[0]);
+});
+$('jd').addEventListener('input', debounce(saveDraft, 300));
+$('fillExample').addEventListener('click', () => {
+  $('jd').value = EXAMPLE_JD;
+  $('jd').focus();
+  saveDraft();
+});
+
+function renderFile() {
+  const f = fileInput.files[0];
+  if (!f) return;
+  const ok = /\.(pdf|docx)$/i.test(f.name);
+  if (!ok || f.size > MAX_SIZE) {
+    fileInput.value = '';
+    drop.classList.remove('has-file');
+    $('dropTitle').textContent = '点击选择或拖拽简历';
+    $('dropSub').textContent = !ok ? '仅支持 PDF / DOCX' : '文件超过 10MB，请压缩后再上传';
+    return;
+  }
+  drop.classList.add('has-file');
+  $('dropTitle').textContent = f.name;
+  $('dropSub').textContent = `${(f.size / 1024).toFixed(0)} KB · 已选择，点击可更换`;
+}
+
+/* ---------- 提示 ---------- */
+function showError(msg) {
+  const el = $('error');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 5000);
+}
+function clearError() { $('error').classList.remove('show'); }
+
+const STAGES = [
+  [0, '正在解析简历…'],
+  [8, '正在逐条比对任职要求…'],
+  [35, '还在等模型返回，高峰期可能较慢…'],
+  [70, '快好了，正在整理结论…'],
+];
+
+// 空闲时常驻的说明，占的正是加载时显示进度的那一行，不额外占高度。
+// 只说「可能发生什么」，不写具体秒数：大模型耗时受输入长度、排队、网络影响，写死了就是骗人。
+const IDLE_TIP = '免费模型高峰期可能排队：耗时变长，甚至中途报错';
+
+function setStageText(text) { stageOverride = text; }
+
+// 秒表用服务端的耗时校准：页面重开过也不会从 0 重新数
+function syncElapsed(ms) {
+  if (typeof ms === 'number' && ms >= 0) matchStartedAt = Date.now() - ms;
+}
+
+function paintStatus() {
+  const sec = (Date.now() - matchStartedAt) / 1000;
+  let text = stageOverride;
+  if (!text) {
+    text = STAGES[0][1];
+    for (const [from, label] of STAGES) if (sec >= from) text = label;
+  }
+  $('status').innerHTML = `<span class="spinner"></span><span>${text} ${sec.toFixed(0)}s</span>`;
+}
+
+function startLoading(startedAt, initialText) {
+  matchStartedAt = startedAt || Date.now();
+  stageOverride = initialText || '';
+  $('submit').disabled = true;
+  $('submit').textContent = '分析中…';
+  paintStatus();   // 先画一帧，别等半秒才出现
+  stageTimer = setInterval(paintStatus, 500);
+}
+function stopLoading() {
+  clearInterval(stageTimer);
+  stageOverride = '';
+  $('submit').disabled = false;
+  $('submit').textContent = '开始匹配';
+  $('status').textContent = IDLE_TIP;
+}
+
+function badgeClass(decision) {
+  if (decision === '推荐投递') return 'good';
+  if (decision === '可以试试') return 'warn';
+  return 'bad';
+}
+
+function fillList(id, countId, items, emptyText) {
+  const ul = $(id);
+  ul.innerHTML = '';
+  $(countId).textContent = items.length ? `(${items.length})` : '';
+  if (!items.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = emptyText;
+    ul.appendChild(li);
+    return;
+  }
+  for (const item of items) {
+    const li = document.createElement('li');
+    li.textContent = item.text;
+    if (item.verified === false) {
+      li.className = 'unverified';
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.textContent = '未核实';
+      chip.title = '这条摘录没能在原文中逐字找到，可能是模型转述或编造';
+      li.appendChild(chip);
+    }
+    ul.appendChild(li);
+  }
+}
+
+function renderMatch(data) {
+  $('score').textContent = data.score;
+  const badge = $('badge');
+  badge.textContent = `${data.decision} · ${data.band}`;
+  badge.className = 'badge ' + badgeClass(data.decision);
+  $('summary').textContent = data.summary;
+
+  const notice = $('notice');
+  if (data.direction_ok === false) {
+    notice.textContent = '注意：这个岗位的方向与你的方向差异较大，分数已按方向不符封顶，建议优先投递同方向岗位。';
+    notice.classList.add('show');
+  } else {
+    notice.classList.remove('show');
+  }
+
+  fillList('hits', 'hitCount', data.hits, '暂无命中项');
+  fillList('gaps', 'gapCount', data.gaps, '没有明显缺口');
+
+  const secs = (data.meta.elapsed_ms / 1000).toFixed(1);
+  const unverified = data.meta.unverified_count
+    ? ` · ${data.meta.unverified_count} 条依据未核实（已标灰）`
+    : '';
+  const cached = data.meta.cached ? ' · 缓存命中，没重新调模型' : '';
+  $('meta').textContent = `模型 ${data.meta.model} · 耗时 ${secs}s${unverified}${cached}`;
+  $('matchEmpty').style.display = 'none';
+  $('result').classList.add('show');
+
+  lastResult = data;
+  saveDraft();
+}
+
+function matchViaStream(form) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const settle = (fn, value) => { if (!settled) { settled = true; fn(value); } };
+
+    setStageText(lastItems >= 0 ? `模型已经写出 ${lastItems} 条判定…` : '模型正在读简历和 JD…');
+    SSE.post('/api/match/stream', { body: form }, {
+      // 服务端每个事件都带真实耗时，拿它对秒表，页面重开过也不会从 0 数
+      stage: (d) => {
+        syncElapsed(d.elapsed_ms);
+        // 已经出过进度的（比如从别的页面切回来），别把文案倒退回「正在读简历」
+        if (lastItems < 0) setStageText('模型正在读简历和 JD…');
+      },
+      progress: (d) => {
+        syncElapsed(d.elapsed_ms);
+        lastItems = d.items;
+        saveDraft();
+        setStageText(`模型已经写出 ${d.items} 条判定…`);
+      },
+      ping: (d) => syncElapsed(d.elapsed_ms),
+      result: (d) => settle(resolve, d),
+      error: (d) => settle(reject, new Error(d.message)),
+    }).catch((err) => settle(reject, err));
+  });
+}
+
+async function matchOnce(form) {
+  const resp = await fetch('/api/match', { method: 'POST', body: form });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) throw new Error(data.detail || `请求失败（${resp.status}）`);
+  return data;
+}
+
+async function submit() {
+  clearError();
+  const jd = $('jd').value.trim();
+  const file = fileInput.files[0];
+
+  if (!file) return showError('请先选择简历文件（暂不支持纯文本粘贴）');
+  if (jd.length < 20) return showError('JD 太短了，请粘贴完整的职位描述');
+
+  const form = new FormData();
+  form.append('file', file);
+  form.append('jd_text', jd);
+  LLM.appendTo(form);        // 首页设过模型就带上，没设就用默认
+
+  showTab('match');
+  // 接着上次跑的话，秒表和进度文案都从原来的位置继续，不是从 0 重来
+  const resumeAt = pendingResumeAt;
+  pendingResumeAt = 0;
+  const resumeText = !resumeAt ? ''
+    : (lastItems >= 0 ? `模型已经写出 ${lastItems} 条判定…` : '模型正在读简历和 JD…');
+  startLoading(resumeAt || undefined, resumeText);
+  matchPending = true;
+  saveDraft();               // 先记一笔：万一页面被跳走，回来好知道要接着等
+  try {
+    let data;
+    try {
+      data = await matchViaStream(form);
+    } catch (err) {
+      if (!err.needsFallback) throw err;
+      data = await matchOnce(form);   // 浏览器或服务端不支持流式，退回整块接口
+    }
+    renderMatch(data);
+  } catch (err) {
+    showError(err.message || '出错了，请稍后重试');
+  } finally {
+    matchPending = false;
+    lastItems = -1;
+    saveDraft();
+    stopLoading();
+  }
+}
+
+$('submit').addEventListener('click', submit);
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') submit();
+});
+
+/* ---------- 岗位推荐 ---------- */
+async function recommendJobs() {
+  clearError();
+  const file = fileInput.files[0];
+  if (!file) return showError('先选择简历文件，再点「推荐岗位」');
+
+  const form = new FormData();
+  form.append('file', file);
+  form.append('top_n', '5');
+  LLM.appendTo(form);          // 和匹配共用同一份模型设置
+
+  const btn = $('recoBtn');
+  btn.disabled = true;
+  btn.textContent = '推荐中…';
+  showTab('reco');
+  $('recoEmpty').style.display = 'none';
+  const box = $('recoList');
+  box.style.display = 'grid';
+  box.innerHTML = '<p class="reco-hint"><span class="spinner" style="display:inline-block;vertical-align:-1px;margin-right:6px"></span>向量召回 → 模型排序，高峰期可能等较久，请别关页面…</p>';
+
+  try {
+    const resp = await fetch('/api/recommend', { method: 'POST', body: form });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data.detail || `请求失败（${resp.status}）`);
+    renderReco(data.picks || [], data.message);
+  } catch (err) {
+    showError(err.message || '推荐失败，请稍后重试');
+    box.innerHTML = '';
+    box.style.display = 'none';
+    $('recoEmpty').style.display = 'flex';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '推荐岗位';
+  }
+}
+
+function renderReco(picks, message) {
+  const box = $('recoList');
+  box.innerHTML = '';
+  if (!picks.length) {
+    const p = document.createElement('p');
+    p.className = 'reco-hint';
+    p.textContent = message || '没有找到合适的岗位';
+    box.appendChild(p);
+    return;
+  }
+
+  for (const p of picks) {
+    const item = document.createElement('div');
+    item.className = 'reco-item';
+
+    const top = document.createElement('div');
+    top.className = 'reco-top';
+    const score = document.createElement('span');
+    score.className = 'reco-score' + (p.score >= 70 ? '' : p.score >= 50 ? ' mid' : ' low');
+    score.textContent = p.score;
+    const title = document.createElement('span');
+    title.className = 'reco-title';
+    title.textContent = p.title;
+    top.appendChild(score);
+    top.appendChild(title);
+    if (p.industry) {
+      const ind = document.createElement('span');
+      ind.className = 'reco-dir';
+      ind.textContent = p.industry;
+      top.appendChild(ind);
+    }
+    if (p.direction && p.direction !== p.industry) {
+      const dir = document.createElement('span');
+      dir.className = 'reco-dir';
+      dir.textContent = p.direction;
+      top.appendChild(dir);
+    }
+    item.appendChild(top);
+
+    // 岗位要求的能力，只露前 6 个，多的收成 +N
+    if (p.skills && p.skills.length) {
+      const skills = document.createElement('div');
+      skills.className = 'reco-skills';
+      p.skills.slice(0, 6).forEach((s) => {
+        const chip = document.createElement('span');
+        chip.className = 'reco-chip';
+        chip.textContent = s;
+        skills.appendChild(chip);
+      });
+      if (p.skills.length > 6) {
+        const more = document.createElement('span');
+        more.className = 'reco-chip';
+        more.textContent = `+${p.skills.length - 6}`;
+        skills.appendChild(more);
+      }
+      item.appendChild(skills);
+    }
+
+    const reason = document.createElement('div');
+    reason.className = 'reco-reason';
+    reason.textContent = p.reason || '（没有给出理由）';
+    item.appendChild(reason);
+
+    if (p.gaps && p.gaps.length) {
+      const gap = document.createElement('div');
+      gap.className = 'reco-gap';
+      gap.textContent = '还需补：' + p.gaps.join('、');
+      item.appendChild(gap);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'reco-meta';
+    const sim = typeof p.similarity === 'number' ? p.similarity : '-';
+    meta.textContent = `向量相似度 ${sim}`;
+    item.appendChild(meta);
+
+    box.appendChild(item);
+  }
+}
+
+$('recoBtn').addEventListener('click', recommendJobs);
+$('status').textContent = IDLE_TIP;   // 进页面就说明「慢是正常的」
+restoreDraft();                        // 切走或刷新过的话，把上次填的东西捡回来
+</script>
+</body>
+</html>

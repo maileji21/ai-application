@@ -1,0 +1,9 @@
+﻿jd_id,pred,truth,档位命中,问题
+jd_01,45,63,True,无
+jd_02,48,65,False,无
+jd_03,52,63,True,无
+jd_04,66,75,True,无
+jd_05,58,63,True,无
+jd_06,90,80,False,hit#9 evidence 不在简历原文中
+jd_07,50,61,True,hit#4 evidence 不在简历原文中
+jd_08,50,39,False,无
